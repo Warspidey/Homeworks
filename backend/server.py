@@ -159,46 +159,71 @@ def generate_problem(operation: str, min_val: int, max_val: int) -> Problem:
 
 
 def create_pdf(problems: List[Problem], include_answers: bool = False) -> BytesIO:
-    """Generate a PDF worksheet."""
+    """Generate a PDF worksheet optimized to fit up to 50 questions on one A4 page."""
     buffer = BytesIO()
     c = canvas.Canvas(buffer, pagesize=letter)
     width, height = letter
     
-    # Title
-    c.setFont("Helvetica-Bold", 20)
+    # Compact header
+    c.setFont("Helvetica-Bold", 16)
     title = "Math Worksheet" if not include_answers else "Answer Key"
-    c.drawString(1 * inch, height - 1 * inch, title)
+    c.drawString(0.5 * inch, height - 0.5 * inch, title)
     
-    # Date
-    c.setFont("Helvetica", 10)
-    date_str = f"Date: {datetime.now(timezone.utc).strftime('%B %d, %Y')}"
-    c.drawString(1 * inch, height - 1.3 * inch, date_str)
+    # Date and Name on same line to save space
+    c.setFont("Helvetica", 8)
+    date_str = f"Date: {datetime.now(timezone.utc).strftime('%m/%d/%Y')}"
+    c.drawString(0.5 * inch, height - 0.7 * inch, date_str)
+    c.drawString(2.5 * inch, height - 0.7 * inch, "Name: _____________________")
     
-    # Name line
-    c.drawString(1 * inch, height - 1.6 * inch, "Name: _______________________________")
+    # Calculate dynamic layout based on number of problems
+    num_problems = len(problems)
     
-    # Problems
-    c.setFont("Helvetica", 14)
-    y_position = height - 2.2 * inch
-    x_left = 1 * inch
-    x_right = 4.5 * inch
+    # Use 2 columns for up to 30 problems, 3 columns for more
+    num_columns = 2 if num_problems <= 30 else 3
+    
+    # Adjust font size based on number of problems
+    if num_problems <= 20:
+        font_size = 11
+        line_spacing = 0.35 * inch
+    elif num_problems <= 35:
+        font_size = 10
+        line_spacing = 0.28 * inch
+    else:
+        font_size = 9
+        line_spacing = 0.22 * inch
+    
+    c.setFont("Helvetica", font_size)
+    
+    # Calculate column positions
+    margin = 0.5 * inch
+    usable_width = width - (2 * margin)
+    column_width = usable_width / num_columns
+    
+    # Starting position
+    y_start = height - 1.0 * inch
+    y_position = y_start
     
     for idx, problem in enumerate(problems):
-        if y_position < 1 * inch:
+        # Determine column
+        column = idx % num_columns
+        x_position = margin + (column * column_width)
+        
+        # Move to next row after completing all columns
+        if column == 0 and idx > 0:
+            y_position -= line_spacing
+        
+        # Check if we need a new page (leave 0.5 inch margin at bottom)
+        if y_position < 0.6 * inch:
             c.showPage()
-            c.setFont("Helvetica", 14)
-            y_position = height - 1 * inch
+            c.setFont("Helvetica", font_size)
+            y_position = y_start
         
-        x_position = x_left if idx % 2 == 0 else x_right
-        
+        # Format problem text
         problem_text = f"{idx + 1}. {problem.question}"
         if include_answers:
-            problem_text += f"  {problem.answer}"
+            problem_text += f" {problem.answer}"
         
         c.drawString(x_position, y_position, problem_text)
-        
-        if idx % 2 == 1:
-            y_position -= 0.5 * inch
     
     c.save()
     buffer.seek(0)
