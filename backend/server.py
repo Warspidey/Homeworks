@@ -159,7 +159,7 @@ def generate_problem(operation: str, min_val: int, max_val: int) -> Problem:
 
 
 def create_pdf(problems: List[Problem], include_answers: bool = False) -> BytesIO:
-    """Generate a PDF worksheet optimized to fit up to 50 questions on one A4 page."""
+    """Generate a PDF worksheet distributed across whole A4 page with maximum 2 columns."""
     buffer = BytesIO()
     c = canvas.Canvas(buffer, pagesize=letter)
     width, height = letter
@@ -178,42 +178,57 @@ def create_pdf(problems: List[Problem], include_answers: bool = False) -> BytesI
     # Calculate dynamic layout based on number of problems
     num_problems = len(problems)
     
-    # Use 2 columns for up to 30 problems, 3 columns for more
-    num_columns = 2 if num_problems <= 30 else 3
+    # Always use maximum 2 columns
+    num_columns = 2
     
-    # Adjust font size based on number of problems
-    if num_problems <= 20:
+    # Calculate available vertical space
+    margin_top = 1.0 * inch
+    margin_bottom = 0.5 * inch
+    available_height = height - margin_top - margin_bottom
+    
+    # Calculate problems per column
+    problems_per_column = (num_problems + 1) // 2
+    
+    # Calculate line spacing to distribute across whole page
+    line_spacing = available_height / (problems_per_column + 1)
+    
+    # Adjust font size based on calculated spacing
+    if line_spacing > 0.35 * inch:
         font_size = 11
-        line_spacing = 0.35 * inch
-    elif num_problems <= 35:
+        line_spacing = min(line_spacing, 0.4 * inch)
+    elif line_spacing > 0.25 * inch:
         font_size = 10
-        line_spacing = 0.28 * inch
     else:
         font_size = 9
-        line_spacing = 0.22 * inch
+        line_spacing = max(line_spacing, 0.18 * inch)  # Minimum spacing for readability
     
     c.setFont("Helvetica", font_size)
     
-    # Calculate column positions
-    margin = 0.5 * inch
-    usable_width = width - (2 * margin)
-    column_width = usable_width / num_columns
+    # Calculate column positions with proper spacing
+    margin_left = 0.5 * inch
+    margin_right = 0.5 * inch
+    usable_width = width - margin_left - margin_right
+    column_gap = 0.5 * inch
+    column_width = (usable_width - column_gap) / 2
+    
+    x_left = margin_left
+    x_right = margin_left + column_width + column_gap
     
     # Starting position
-    y_start = height - 1.0 * inch
+    y_start = height - margin_top
     y_position = y_start
     
     for idx, problem in enumerate(problems):
         # Determine column
         column = idx % num_columns
-        x_position = margin + (column * column_width)
+        x_position = x_left if column == 0 else x_right
         
-        # Move to next row after completing all columns
+        # Move to next row after completing both columns
         if column == 0 and idx > 0:
             y_position -= line_spacing
         
-        # Check if we need a new page (leave 0.5 inch margin at bottom)
-        if y_position < 0.6 * inch:
+        # Check if we need a new page
+        if y_position < margin_bottom:
             c.showPage()
             c.setFont("Helvetica", font_size)
             y_position = y_start
