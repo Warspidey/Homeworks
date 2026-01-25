@@ -169,7 +169,7 @@ const WorksheetGenerator = () => {
           <Card data-testid="difficulty-range-card">
             <CardHeader>
               <CardTitle className="text-xl font-semibold font-['Manrope',sans-serif]">Number Range</CardTitle>
-              <CardDescription className="font-['Inter',sans-serif]">Set the difficulty level</CardDescription>
+              <CardDescription className="font-['Inter',sans-serif]">Set the difficulty level (Max: 1000)</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
