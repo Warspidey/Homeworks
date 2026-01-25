@@ -1,0 +1,173 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "MathGenius - The Anti-AI Worksheet Generator",
+      "archetype": "The Soft Utility",
+      "core_values": [
+        "Clarity over Decoration",
+        "Paper-First Thinking",
+        "Calm Efficiency"
+      ],
+      "emotional_tone": "Professional, Trustworthy, Organized, Focused"
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold tracking-tight",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed",
+        "caption": "text-sm text-muted-foreground"
+      },
+      "rules": [
+        "Use Manrope for all headings and numbers (it has excellent digit legibility).",
+        "Use Inter for UI labels, instructions, and long-form text.",
+        "Use JetBrains Mono for any code snippets or technical data (if applicable).",
+        "Headings must have tight tracking (-0.02em).",
+        "Body text should have relaxed leading (1.6)."
+      ]
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "name": "Academic Slate",
+          "value": "hsl(222.2 47.4% 11.2%)",
+          "usage": "Primary buttons, active states, key headings"
+        },
+        "secondary": {
+          "name": "Soft Clay",
+          "value": "hsl(210 40% 96.1%)",
+          "usage": "Secondary buttons, backgrounds for sidebars"
+        },
+        "accent": {
+          "name": "Focus Blue",
+          "value": "hsl(221.2 83.2% 53.3%)",
+          "usage": "Focus rings, active selection highlights, links"
+        },
+        "background": {
+          "app": "hsl(210 20% 98%)",
+          "paper": "#FFFFFF",
+          "sidebar": "#FFFFFF"
+        },
+        "text": {
+          "primary": "hsl(222.2 84% 4.9%)",
+          "secondary": "hsl(215.4 16.3% 46.9%)",
+          "muted": "hsl(215.4 16.3% 56.9%)"
+        },
+        "status": {
+          "success": "hsl(142.1 76.2% 36.3%)",
+          "error": "hsl(346.8 77.2% 49.8%)",
+          "warning": "hsl(47.9 95.8% 53.1%)"
+        }
+      },
+      "theme_strategy": "Light Mode First. The 'Worksheet Preview' area must ALWAYS be white (#FFFFFF) with black text to simulate paper. The app interface can be soft grey/white."
+    },
+    "layout": {
+      "grid_system": {
+        "base": "grid-cols-1 md:grid-cols-12",
+        "gap": "gap-6 md:gap-8",
+        "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      },
+      "spacing": {
+        "section_padding": "py-12 md:py-20",
+        "component_padding": "p-6 md:p-8",
+        "element_gap": "space-y-6"
+      },
+      "structure": {
+        "app_shell": "Split screen layout: Left Sidebar (Controls) 30-40% width, Right Main (Preview) 60-70% width.",
+        "mobile_strategy": "Stack controls on top, preview below."
+      }
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 rounded-md shadow-sm transition-all active:scale-95",
+        "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 h-11 px-8 rounded-md transition-all active:scale-95",
+        "ghost": "hover:bg-accent hover:text-accent-foreground h-11 px-4 rounded-md"
+      },
+      "cards": {
+        "style": "bg-card text-card-foreground rounded-xl border shadow-sm",
+        "hover": "hover:shadow-md transition-shadow duration-200"
+      },
+      "inputs": {
+        "style": "h-11 rounded-md border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+      },
+      "worksheet_preview": {
+        "style": "bg-white shadow-lg border border-gray-200 aspect-[1/1.414] w-full max-w-[800px] mx-auto p-12 overflow-hidden relative",
+        "note": "This component simulates A4 paper. It must be strictly white."
+      }
+    },
+    "visual_enhancers": {
+      "shadows": {
+        "soft": "0 2px 4px rgba(0,0,0,0.02), 0 4px 8px rgba(0,0,0,0.02)",
+        "paper": "0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06)",
+        "floating": "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05)"
+      },
+      "borders": {
+        "subtle": "border border-gray-100",
+        "default": "border border-gray-200",
+        "active": "border-primary/20"
+      },
+      "radius": {
+        "default": "rounded-lg",
+        "large": "rounded-xl",
+        "pill": "rounded-full"
+      }
+    },
+    "assets": {
+      "icons": {
+        "library": "lucide-react",
+        "style": "stroke-width-2 w-5 h-5"
+      },
+      "images": [
+        {
+          "category": "hero_background",
+          "url": "https://images.unsplash.com/photo-1727522974621-c64b5ea90c0b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxtaW5pbWFsJTIwZ2VvbWV0cmljJTIwc2hhcGVzJTIwbWF0aGVtYXRpY3N8ZW58MHx8fHwxNzY5MzIzOTE3fDA&ixlib=rb-4.1.0&q=85",
+          "description": "Minimal geometric shapes, use as subtle background texture or hero image."
+        },
+        {
+          "category": "context_study",
+          "url": "https://images.unsplash.com/photo-1764044371318-c7a7d546859c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMGRlc2slMjBzdHVkeSUyMHdvcmtzcGFjZSUyMGVkdWNhdGlvbnxlbnwwfHx8fDE3NjkzMjM5MTh8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Clean desk workspace, use for 'About' or 'Features' section."
+        },
+        {
+          "category": "abstract_math",
+          "url": "https://images.unsplash.com/photo-1688012578253-6250872eeb2d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxtaW5pbWFsJTIwZ2VvbWV0cmljJTIwc2hhcGVzJTIwbWF0aGVtYXRpY3N8ZW58MHx8fHwxNzY5MzIzOTE3fDA&ixlib=rb-4.1.0&q=85",
+          "description": "Abstract cubes, use for decorative elements."
+        }
+      ]
+    },
+    "instructions_to_main_agent": {
+      "general": [
+        "Follow the 'Soft Utility' archetype. Clean, functional, but not sterile.",
+        "Prioritize the 'Worksheet Preview' experience. It should look exactly like the PDF users will download.",
+        "Use 'Manrope' for all numbers in the worksheet to ensure they are clear and legible.",
+        "Ensure high contrast for all text. Teachers often print these, so grey text is a bad idea for the worksheet content itself.",
+        "The settings panel should be sticky on desktop so users can see changes in real-time."
+      ],
+      "layout_implementation": [
+        "Use a sidebar layout for the generator controls (left side).",
+        "Use a large main area for the live preview (right side).",
+        "On mobile, stack the controls above the preview.",
+        "Use Shadcn 'Card' components for grouping related settings (e.g., 'Problem Type', 'Difficulty', 'Layout')."
+      ],
+      "component_overrides": [
+        "Override Shadcn Button radius to 'rounded-md' (not full pill) for a more technical feel.",
+        "Use 'sonner' for toast notifications (e.g., 'PDF Generated Successfully').",
+        "Ensure all inputs have a clear focus state (ring-2 ring-primary/20)."
+      ]
+    },
+    "universal_guidelines": [
+      "Do not use generic centered layouts.",
+      "Create depth through layered design elements.",
+      "Use glass-morphism effects sparingly (only for sticky headers/overlays).",
+      "Every interaction needs micro-animations.",
+      "Use 2-3x more spacing than feels comfortable.",
+      "All interactive elements MUST include data-testid attribute."
+    ]
+  }
+}
