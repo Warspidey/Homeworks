@@ -205,7 +205,7 @@ const WorksheetGenerator = () => {
           <Card data-testid="num-problems-card">
             <CardHeader>
               <CardTitle className="text-xl font-semibold font-['Manrope',sans-serif]">Worksheet Size</CardTitle>
-              <CardDescription className="font-['Inter',sans-serif]">Number of problems to generate</CardDescription>
+              <CardDescription className="font-['Inter',sans-serif]">Number of problems to generate (Max: 50)</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
