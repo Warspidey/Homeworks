@@ -37,14 +37,17 @@ export const FillInTheBlank = ({ sentences, words, isPrintMode = false }) => {
       {/* Word bank - compact for print */}
       <div className={`flex flex-wrap gap-1 ${isPrintMode ? 'mb-2 p-2 text-xs' : 'mb-4 p-3'} bg-secondary/30 rounded-lg border border-border`}>
         <span className={`font-medium text-muted-foreground mr-1 ${isPrintMode ? 'text-xs' : 'text-sm'}`}>Words:</span>
-        {words.slice(0, 10).map((word, index) => (
-          <span
-            key={index}
-            className={`px-2 py-0.5 bg-card rounded-full font-medium text-foreground border border-border ${isPrintMode ? 'text-xs' : 'text-sm'}`}
-          >
-            {word}
-          </span>
-        ))}
+        {words.slice(0, 10).map((wordObj, index) => {
+          const wordText = typeof wordObj === 'string' ? wordObj : wordObj.word;
+          return (
+            <span
+              key={index}
+              className={`px-2 py-0.5 bg-card rounded-full font-medium text-foreground border border-border ${isPrintMode ? 'text-xs' : 'text-sm'}`}
+            >
+              {wordText}
+            </span>
+          );
+        })}
       </div>
       
       {/* Sentences - compact layout */}
