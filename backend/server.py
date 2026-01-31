@@ -21,10 +21,10 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# OpenAI client
+# OpenAI client (using Emergent LLM key with OpenAI-compatible API)
 openai_client = OpenAI(
     api_key=os.environ.get('EMERGENT_LLM_KEY'),
-    base_url="https://api.openai.com/v1"
+    base_url="https://llm.emergentagi.com/v1"
 )
 
 # Create the main app
