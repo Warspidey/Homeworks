@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const TracingWord = ({ word, index }) => {
+export const TracingWord = ({ word, meaning, index }) => {
   // Repeat word 5 times with spacing
   const repetitions = 5;
   
@@ -28,17 +28,22 @@ export const TracingWord = ({ word, index }) => {
 
   return (
     <div className="py-3 border-b border-dotted border-paper-line last:border-b-0">
-      <div className="flex items-center gap-4">
+      <div className="flex items-start gap-4">
         {/* Word number */}
-        <div className="flex-shrink-0 w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center print:bg-gray-100">
+        <div className="flex-shrink-0 w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center print:bg-gray-100 mt-1">
           <span className="text-sm font-semibold text-primary print:text-gray-600">{index + 1}</span>
         </div>
         
-        {/* Word label */}
-        <div className="flex-shrink-0 w-20">
-          <span className="font-display font-bold text-lg text-foreground capitalize">
+        {/* Word label and meaning */}
+        <div className="flex-shrink-0 w-24">
+          <span className="font-display font-bold text-lg text-foreground capitalize block">
             {word}
           </span>
+          {meaning && (
+            <span className="text-xs text-muted-foreground italic leading-tight block mt-0.5">
+              {meaning}
+            </span>
+          )}
         </div>
         
         {/* Tracing area - 5 repetitions on single line */}
