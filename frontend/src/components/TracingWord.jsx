@@ -27,23 +27,19 @@ export const TracingWord = ({ word, meaning, index }) => {
   };
 
   return (
-    <div className="py-3 border-b border-dotted border-paper-line last:border-b-0">
-      <div className="flex items-start gap-4">
+    <div className="py-2 border-b border-dotted border-paper-line last:border-b-0">
+      {/* Main tracing row */}
+      <div className="flex items-center gap-4">
         {/* Word number */}
-        <div className="flex-shrink-0 w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center print:bg-gray-100 mt-1">
+        <div className="flex-shrink-0 w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center print:bg-gray-100">
           <span className="text-sm font-semibold text-primary print:text-gray-600">{index + 1}</span>
         </div>
         
-        {/* Word label and meaning */}
-        <div className="flex-shrink-0 w-24">
-          <span className="font-display font-bold text-lg text-foreground capitalize block">
+        {/* Word label */}
+        <div className="flex-shrink-0 w-20">
+          <span className="font-display font-bold text-lg text-foreground capitalize">
             {word}
           </span>
-          {meaning && (
-            <span className="text-xs text-muted-foreground italic leading-tight block mt-0.5">
-              {meaning}
-            </span>
-          )}
         </div>
         
         {/* Tracing area - 5 repetitions on single line */}
@@ -57,6 +53,22 @@ export const TracingWord = ({ word, meaning, index }) => {
           <div className="absolute bottom-0 left-0 right-0 border-b border-dashed border-trace-line/60" />
         </div>
       </div>
+      
+      {/* Meaning row - below the tracing line */}
+      {meaning && (
+        <div className="flex items-start gap-4 mt-1">
+          {/* Empty space for number */}
+          <div className="flex-shrink-0 w-7" />
+          {/* Empty space for word label */}
+          <div className="flex-shrink-0 w-20" />
+          {/* Meaning text */}
+          <div className="flex-1">
+            <span className="text-xs text-muted-foreground italic">
+              {meaning}
+            </span>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
