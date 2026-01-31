@@ -91,7 +91,13 @@ async def generate_words(request: WordGenerationRequest):
 
 Return ONLY a JSON object with this exact format (no markdown, no code blocks, just raw JSON):
 {{
-    "words": ["word1", "word2", "word3", "word4", "word5", "word6", "word7", "word8", "word9", "word10"],
+    "words": [
+        {{"word": "word1", "meaning": "A short, simple definition"}},
+        {{"word": "word2", "meaning": "A short, simple definition"}},
+        {{"word": "word3", "meaning": "A short, simple definition"}},
+        {{"word": "word4", "meaning": "A short, simple definition"}},
+        {{"word": "word5", "meaning": "A short, simple definition"}}
+    ],
     "sentences": [
         {{"sentence": "The ___ is very tall.", "answer": "word1", "hint": "A large plant"}},
         {{"sentence": "I like to ___ in the morning.", "answer": "word2", "hint": "An action"}},
@@ -99,9 +105,11 @@ Return ONLY a JSON object with this exact format (no markdown, no code blocks, j
     ]
 }}
 
-The sentences array should have exactly 3 fill-in-the-blank sentences using 3 different words from the word list.
-Each sentence should be simple and appropriate for vocabulary practice.
-Make sure all words are exactly {word_length} letters long and start with "{letter}".
+Important:
+- Each word object must have "word" and "meaning" keys
+- The meaning should be a short, simple definition (5-10 words max) suitable for students
+- The sentences array should have exactly 3 fill-in-the-blank sentences using 3 different words from the word list
+- Make sure all words are exactly {word_length} letters long and start with "{letter}"
 RESPOND WITH ONLY THE JSON, NO OTHER TEXT."""
 
         user_message = UserMessage(text=prompt)
