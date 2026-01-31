@@ -70,8 +70,13 @@ export const WorksheetPreview = forwardRef(({
           Trace the Words
         </h2>
         <div className="space-y-1">
-          {words.map((word, index) => (
-            <TracingWord key={index} word={word} index={index} />
+          {words.map((wordObj, index) => (
+            <TracingWord 
+              key={index} 
+              word={typeof wordObj === 'string' ? wordObj : wordObj.word} 
+              meaning={typeof wordObj === 'string' ? '' : wordObj.meaning}
+              index={index} 
+            />
           ))}
         </div>
       </div>
