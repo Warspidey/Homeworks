@@ -103,13 +103,6 @@ export const FillInTheBlank = ({ sentences, words, isPrintMode = false }) => {
                   ))}
                 </div>
                 
-                {/* Hint - only in interactive mode */}
-                {sentence.hint && !isPrintMode && (
-                  <p className="mt-1 text-xs text-muted-foreground italic">
-                    Hint: {sentence.hint}
-                  </p>
-                )}
-                
                 {/* Result feedback */}
                 {showResults[index] && !isPrintMode && (
                   <div className="flex items-center gap-2 mt-2">
