@@ -26,67 +26,64 @@ export const WorksheetPreview = forwardRef(({
     );
   }
 
+  // A4 paper styles for print mode
+  const printStyles = isPrintMode ? {
+    width: '210mm',
+    minHeight: '297mm',
+    maxHeight: '297mm',
+    padding: '12mm 15mm',
+    backgroundColor: 'white',
+    boxShadow: 'none',
+    borderRadius: 0,
+    overflow: 'hidden',
+    fontSize: '11px',
+  } : {};
+
   return (
     <div 
       ref={ref}
-      className={`bg-card rounded-2xl ${isPrintMode ? 'p-8' : 'p-6 sm:p-8'} shadow-card`}
-      style={isPrintMode ? { 
-        width: '8.5in',
-        minHeight: '11in',
-        padding: '0.5in',
-        backgroundColor: 'white',
-        boxShadow: 'none',
-        borderRadius: 0
-      } : {}}
+      className={`bg-card ${isPrintMode ? '' : 'rounded-2xl p-4 sm:p-6 shadow-card'}`}
+      style={printStyles}
     >
-      {/* Header */}
-      <div className="text-center mb-8 pb-6 border-b border-border">
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-2">
-          Letter <span className="text-primary">{letter}</span> Vocabulary
+      {/* Header - Compact for A4 */}
+      <div className={`text-center ${isPrintMode ? 'mb-3 pb-2' : 'mb-4 pb-3'} border-b border-border`}>
+        <h1 className={`font-display font-bold text-foreground ${isPrintMode ? 'text-xl' : 'text-2xl sm:text-3xl'} mb-1`}>
+          Letter <span className="text-primary">{letter}</span> Vocabulary Worksheet
         </h1>
-        <p className="text-muted-foreground">
-          Practice tracing {wordLength}-letter words starting with &quot;{letter}&quot;
+        <p className={`text-muted-foreground ${isPrintMode ? 'text-xs' : 'text-sm'}`}>
+          Trace each {wordLength}-letter word 5 times, then complete the sentences below.
         </p>
-        <div className="flex justify-center gap-4 mt-4 text-sm">
-          <span className="px-3 py-1 bg-secondary rounded-full">
-            {words.length} Words
-          </span>
-          <span className="px-3 py-1 bg-secondary rounded-full">
-            {wordLength} Letters Each
-          </span>
-        </div>
       </div>
 
-      {/* Instructions */}
-      <div className="mb-6 p-4 bg-accent/50 rounded-xl border border-accent">
-        <p className="text-sm text-accent-foreground font-medium">
-          ✏️ Instructions: Trace each word carefully following the dotted letters. 
-          Then practice writing the word on the line below.
+      {/* Instructions - Compact */}
+      <div className={`${isPrintMode ? 'mb-2 p-2 text-xs' : 'mb-4 p-3 text-sm'} bg-accent/30 rounded-lg border border-accent/50`}>
+        <p className="text-accent-foreground font-medium">
+          ✏️ Trace each word carefully following the dotted letters.
         </p>
       </div>
 
       {/* Tracing Section */}
-      <div className="mb-8">
-        <h2 className="font-display text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-          <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary text-sm">
+      <div className={isPrintMode ? 'mb-3' : 'mb-6'}>
+        <h2 className={`font-display font-bold text-foreground ${isPrintMode ? 'text-sm mb-2' : 'text-lg mb-3'} flex items-center gap-2`}>
+          <span className={`${isPrintMode ? 'w-5 h-5 text-xs' : 'w-6 h-6 text-sm'} rounded-full bg-primary/10 flex items-center justify-center text-primary`}>
             1
           </span>
           Trace the Words
         </h2>
-        <div className="divide-y divide-dashed divide-paper-line">
+        <div className="space-y-0">
           {words.map((word, index) => (
             <TracingWord key={index} word={word} index={index} />
           ))}
         </div>
       </div>
 
-      {/* Fill in the Blank Section */}
-      <div className="pt-6 border-t border-border">
-        <h2 className="font-display text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-          <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary text-sm">
+      {/* Fill in the Blank Section - Compact */}
+      <div className={`${isPrintMode ? 'pt-2' : 'pt-4'} border-t border-border`}>
+        <h2 className={`font-display font-bold text-foreground ${isPrintMode ? 'text-sm mb-2' : 'text-lg mb-3'} flex items-center gap-2`}>
+          <span className={`${isPrintMode ? 'w-5 h-5 text-xs' : 'w-6 h-6 text-sm'} rounded-full bg-primary/10 flex items-center justify-center text-primary`}>
             2
           </span>
-          Practice Sentences
+          Fill in the Blanks
         </h2>
         <FillInTheBlank 
           sentences={sentences} 
@@ -95,10 +92,10 @@ export const WorksheetPreview = forwardRef(({
         />
       </div>
 
-      {/* Footer */}
+      {/* Footer for print */}
       {isPrintMode && (
-        <div className="mt-8 pt-4 border-t border-border text-center text-xs text-muted-foreground">
-          <p>Vocabulary Worksheet Generator • Letter {letter} • {wordLength}-Letter Words</p>
+        <div className="mt-3 pt-2 border-t border-border text-center text-xs text-muted-foreground">
+          <p>Letter {letter} • {wordLength}-Letter Words • Name: _________________ Date: _________</p>
         </div>
       )}
     </div>
