@@ -197,7 +197,7 @@
         animation: gentle-pulse 2s ease-in-out infinite;
     }
     
-    /* Print styles */
+    /* Print styles for A4 paper */
     @media print {
         .no-print {
             display: none !important;
@@ -209,6 +209,13 @@
         
         body {
             background: white !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        
+        @page {
+            size: A4;
+            margin: 10mm;
         }
         
         .worksheet-container {
