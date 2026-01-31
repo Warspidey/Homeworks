@@ -20,7 +20,7 @@ export const WorksheetPreview = forwardRef(({
           No Worksheet Generated
         </h3>
         <p className="text-muted-foreground max-w-sm">
-          Select a letter and word length, then click "Generate Worksheet" to create your vocabulary practice sheet.
+          Select a letter and word length, then click &quot;Generate Worksheet&quot; to create your vocabulary practice sheet.
         </p>
       </div>
     );
@@ -45,7 +45,7 @@ export const WorksheetPreview = forwardRef(({
           Letter <span className="text-primary">{letter}</span> Vocabulary
         </h1>
         <p className="text-muted-foreground">
-          Practice tracing {wordLength}-letter words starting with "{letter}"
+          Practice tracing {wordLength}-letter words starting with &quot;{letter}&quot;
         </p>
         <div className="flex justify-center gap-4 mt-4 text-sm">
           <span className="px-3 py-1 bg-secondary rounded-full">

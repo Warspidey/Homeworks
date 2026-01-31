@@ -233,7 +233,7 @@ function App() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-primary mt-1">•</span>
-                    Use "Save as PDF" for digital worksheets
+                    Use &quot;Save as PDF&quot; for digital worksheets
                   </li>
                 </ul>
               </CardContent>
