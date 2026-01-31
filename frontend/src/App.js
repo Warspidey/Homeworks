@@ -48,7 +48,7 @@ function App() {
       const response = await axios.post(`${API}/generate-words`, {
         letter: selectedLetter,
         word_length: wordLength,
-        count: 10
+        count: 5
       });
       
       setWords(response.data.words);

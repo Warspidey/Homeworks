@@ -31,56 +31,55 @@ export const WorksheetPreview = forwardRef(({
     width: '210mm',
     minHeight: '297mm',
     maxHeight: '297mm',
-    padding: '12mm 15mm',
+    padding: '15mm 18mm',
     backgroundColor: 'white',
     boxShadow: 'none',
     borderRadius: 0,
     overflow: 'hidden',
-    fontSize: '11px',
   } : {};
 
   return (
     <div 
       ref={ref}
-      className={`bg-card ${isPrintMode ? '' : 'rounded-2xl p-4 sm:p-6 shadow-card'}`}
+      className={`bg-card ${isPrintMode ? '' : 'rounded-2xl p-5 sm:p-6 shadow-card'}`}
       style={printStyles}
     >
-      {/* Header - Compact for A4 */}
-      <div className={`text-center ${isPrintMode ? 'mb-3 pb-2' : 'mb-4 pb-3'} border-b border-border`}>
-        <h1 className={`font-display font-bold text-foreground ${isPrintMode ? 'text-xl' : 'text-2xl sm:text-3xl'} mb-1`}>
+      {/* Header */}
+      <div className={`text-center ${isPrintMode ? 'mb-4 pb-3' : 'mb-5 pb-4'} border-b border-border`}>
+        <h1 className={`font-display font-bold text-foreground ${isPrintMode ? 'text-2xl' : 'text-2xl sm:text-3xl'} mb-1`}>
           Letter <span className="text-primary">{letter}</span> Vocabulary Worksheet
         </h1>
-        <p className={`text-muted-foreground ${isPrintMode ? 'text-xs' : 'text-sm'}`}>
+        <p className={`text-muted-foreground ${isPrintMode ? 'text-sm' : 'text-sm'}`}>
           Trace each {wordLength}-letter word 5 times, then complete the sentences below.
         </p>
       </div>
 
-      {/* Instructions - Compact */}
-      <div className={`${isPrintMode ? 'mb-2 p-2 text-xs' : 'mb-4 p-3 text-sm'} bg-accent/30 rounded-lg border border-accent/50`}>
-        <p className="text-accent-foreground font-medium">
+      {/* Instructions */}
+      <div className={`${isPrintMode ? 'mb-4 p-3' : 'mb-5 p-3'} bg-accent/30 rounded-lg border border-accent/50`}>
+        <p className="text-sm text-accent-foreground font-medium">
           ✏️ Trace each word carefully following the dotted letters.
         </p>
       </div>
 
-      {/* Tracing Section */}
-      <div className={isPrintMode ? 'mb-3' : 'mb-6'}>
-        <h2 className={`font-display font-bold text-foreground ${isPrintMode ? 'text-sm mb-2' : 'text-lg mb-3'} flex items-center gap-2`}>
-          <span className={`${isPrintMode ? 'w-5 h-5 text-xs' : 'w-6 h-6 text-sm'} rounded-full bg-primary/10 flex items-center justify-center text-primary`}>
+      {/* Section 1: Tracing Section - Takes up more space */}
+      <div className={isPrintMode ? 'mb-6' : 'mb-8'}>
+        <h2 className={`font-display font-bold text-foreground ${isPrintMode ? 'text-base mb-3' : 'text-lg mb-4'} flex items-center gap-2`}>
+          <span className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary text-sm">
             1
           </span>
           Trace the Words
         </h2>
-        <div className="space-y-0">
+        <div className="space-y-1">
           {words.map((word, index) => (
             <TracingWord key={index} word={word} index={index} />
           ))}
         </div>
       </div>
 
-      {/* Fill in the Blank Section - Compact */}
-      <div className={`${isPrintMode ? 'pt-2' : 'pt-4'} border-t border-border`}>
-        <h2 className={`font-display font-bold text-foreground ${isPrintMode ? 'text-sm mb-2' : 'text-lg mb-3'} flex items-center gap-2`}>
-          <span className={`${isPrintMode ? 'w-5 h-5 text-xs' : 'w-6 h-6 text-sm'} rounded-full bg-primary/10 flex items-center justify-center text-primary`}>
+      {/* Section 2: Fill in the Blank Section - Compact */}
+      <div className={`${isPrintMode ? 'pt-4' : 'pt-5'} border-t border-border`}>
+        <h2 className={`font-display font-bold text-foreground ${isPrintMode ? 'text-base mb-3' : 'text-lg mb-4'} flex items-center gap-2`}>
+          <span className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary text-sm">
             2
           </span>
           Fill in the Blanks
@@ -94,7 +93,7 @@ export const WorksheetPreview = forwardRef(({
 
       {/* Footer for print */}
       {isPrintMode && (
-        <div className="mt-3 pt-2 border-t border-border text-center text-xs text-muted-foreground">
+        <div className="mt-6 pt-3 border-t border-border text-center text-xs text-muted-foreground">
           <p>Letter {letter} • {wordLength}-Letter Words • Name: _________________ Date: _________</p>
         </div>
       )}
