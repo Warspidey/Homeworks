@@ -131,12 +131,19 @@ RESPOND WITH ONLY THE JSON, NO OTHER TEXT."""
         
         result = json.loads(content)
         
-        # Validate words
+        # Validate words - now expecting list of {word, meaning} objects
         valid_words = []
-        for word in result.get("words", []):
-            word = word.strip().lower()
-            if len(word) == word_length and word[0].upper() == letter:
-                valid_words.append(word)
+        for word_obj in result.get("words", []):
+            if isinstance(word_obj, dict):
+                word = word_obj.get("word", "").strip().lower()
+                meaning = word_obj.get("meaning", "").strip()
+                if len(word) == word_length and word[0].upper() == letter:
+                    valid_words.append({"word": word, "meaning": meaning})
+            elif isinstance(word_obj, str):
+                # Handle legacy format (just string)
+                word = word_obj.strip().lower()
+                if len(word) == word_length and word[0].upper() == letter:
+                    valid_words.append({"word": word, "meaning": ""})
         
         if len(valid_words) < count:
             logger.warning(f"Only got {len(valid_words)} valid words, expected {count}")
