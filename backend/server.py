@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
-from openai import OpenAI
+from emergentintegrations.llm.chat import LlmChat, UserMessage
 import json
 import re
 
@@ -20,12 +20,6 @@ load_dotenv(ROOT_DIR / '.env')
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
-
-# OpenAI client (using Emergent LLM key with OpenAI-compatible API)
-openai_client = OpenAI(
-    api_key=os.environ.get('EMERGENT_LLM_KEY'),
-    base_url="https://llm.emergentagi.com/v1"
-)
 
 # Create the main app
 app = FastAPI()
@@ -49,7 +43,7 @@ class WordGenerationRequest(BaseModel):
 class WordGenerationResponse(BaseModel):
     letter: str
     words: List[str]
-    sentences: List[dict]  # Contains sentence with blank and answer
+    sentences: List[dict]
 
 class WorksheetSaveRequest(BaseModel):
     letter: str
@@ -79,16 +73,25 @@ async def generate_words(request: WordGenerationRequest):
     count = request.count
     
     try:
-        # Generate words using OpenAI
+        # Initialize chat with Emergent LLM key
+        api_key = os.environ.get('EMERGENT_LLM_KEY')
+        session_id = f"worksheet-{letter}-{word_length}-{uuid.uuid4().hex[:8]}"
+        
+        chat = LlmChat(
+            api_key=api_key,
+            session_id=session_id,
+            system_message="You are a helpful educational assistant that generates vocabulary worksheets for students. Always respond with valid JSON only, no additional text or explanation."
+        ).with_model("openai", "gpt-4o-mini")
+        
         prompt = f"""Generate exactly {count} simple English vocabulary words that:
 1. Start with the letter "{letter}"
 2. Have exactly {word_length} letters
 3. Are suitable for students learning English vocabulary
 4. Are common, everyday words that students would recognize
 
-Return the response as a JSON object with this exact format:
+Return ONLY a JSON object with this exact format (no markdown, no code blocks, just raw JSON):
 {{
-    "words": ["word1", "word2", ...],
+    "words": ["word1", "word2", "word3", "word4", "word5", "word6", "word7", "word8", "word9", "word10"],
     "sentences": [
         {{"sentence": "The ___ is very tall.", "answer": "word1", "hint": "A large plant"}},
         {{"sentence": "I like to ___ in the morning.", "answer": "word2", "hint": "An action"}},
@@ -98,26 +101,25 @@ Return the response as a JSON object with this exact format:
 
 The sentences array should have exactly 3 fill-in-the-blank sentences using 3 different words from the word list.
 Each sentence should be simple and appropriate for vocabulary practice.
-Make sure all words are exactly {word_length} letters long and start with "{letter}"."""
+Make sure all words are exactly {word_length} letters long and start with "{letter}".
+RESPOND WITH ONLY THE JSON, NO OTHER TEXT."""
 
-        response = openai_client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[
-                {"role": "system", "content": "You are a helpful educational assistant that generates vocabulary worksheets for students. Always respond with valid JSON."},
-                {"role": "user", "content": prompt}
-            ],
-            temperature=0.7,
-            max_tokens=1000
-        )
+        user_message = UserMessage(text=prompt)
+        response = await chat.send_message(user_message)
         
-        # Parse the response
-        content = response.choices[0].message.content
-        logger.info(f"OpenAI response: {content}")
+        logger.info(f"LLM response: {response}")
         
-        # Extract JSON from response (handle markdown code blocks)
+        # Extract JSON from response (handle markdown code blocks if present)
+        content = response.strip()
         json_match = re.search(r'```(?:json)?\s*([\s\S]*?)\s*```', content)
         if json_match:
             content = json_match.group(1)
+        
+        # Try to find JSON object in the response
+        json_start = content.find('{')
+        json_end = content.rfind('}') + 1
+        if json_start != -1 and json_end > json_start:
+            content = content[json_start:json_end]
         
         result = json.loads(content)
         
@@ -128,7 +130,6 @@ Make sure all words are exactly {word_length} letters long and start with "{lett
             if len(word) == word_length and word[0].upper() == letter:
                 valid_words.append(word)
         
-        # Ensure we have enough words
         if len(valid_words) < count:
             logger.warning(f"Only got {len(valid_words)} valid words, expected {count}")
         
